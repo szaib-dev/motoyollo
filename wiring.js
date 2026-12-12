@@ -74,6 +74,30 @@ const e120OtherCircuits = {
 };
 
 const sections = {
+  mehran: [
+    ['Complete wiring', 'SB308 carburettor electrical wiring scan', 'https://www.eserviceinfo.com/downloadsm/41234/Suzuki%20Alto_800CC.html',
+      'Archived scan listed for the Pakistan-market 800 cc carburettor harness through 2009.', 1990, 2009],
+    ['Complete wiring', 'SB308 carburettor wiring scan · earlier edition', 'https://www.eserviceinfo.com/downloadsm/41234/Suzuki%20Alto_800CC.html',
+      'Earlier wiring scan. Confirm plug layouts before using it on a 2010–2012 carburettor car.', 2010, 2012, 'related'],
+    ['Complete wiring', 'Ignition switch, headlight and horn wire colours', 'https://www.youtube.com/watch?v=g5m5ubONRsM',
+      'Urdu workshop walkthrough covering the Mehran and other local Suzuki models. Follow the Mehran segment and check your harness.', undefined, undefined, 'related'],
+    ['Network & connectors', 'SB308 wiring harness and fuse-box parts layout', 'https://partsouq.com/catalogs/suzuki/vehicle/vin/jsaecb91s00207665/c4q0e/record/exact/1021101/',
+      'Regional Suzuki SB308-2 parts drawings. Select Wiring Harness under Electrical.', undefined, undefined, 'related', 'Open parts catalog'],
+  ],
+  mehranEfi: [
+    ['Engine & ECU', 'F8B EFI engine management and main relay diagram', 'https://www.youtube.com/watch?v=9qe9PKMjx_Y',
+      'Subhan Garage ECM wiring walkthrough for the Pakistan-market Mehran Euro II.', 2012, 2019],
+    ['Engine & ECU', 'F8B EFI ECU connector pinout · 16 pins', 'https://www.youtube.com/watch?v=nKrMEbB6RtU',
+      'Urdu pinout walkthrough. Match the plug and ECM part number on the vehicle.', 2012, 2019],
+    ['Engine & ECU', 'F8B EFI ECU connector pinout · 22 pins', 'https://www.youtube.com/watch?v=8e6iJpkSD3U',
+      'Yasir Zaman workshop video. Match the plug and ECM part number on the vehicle.', 2012, 2019],
+    ['Engine & ECU', 'F8B EFI fuel pump pinout and relay diagram', 'https://www.youtube.com/watch?v=EwYAmSqKT4Y',
+      'CAR Doctor PRO walkthrough covering the pump connector, relay and ECM connections.', 2012, 2019],
+    ['Engine & ECU', 'F8B EFI distributor and ignition wiring', 'https://www.youtube.com/watch?v=v74yNn3wLGQ',
+      'Tasveer Hussain workshop video showing distributor wiring on a Mehran Euro II.', 2012, 2019],
+    ['Power, fuses & grounds', 'Euro II fuse box and main fusible links', 'https://ustadfix.com/suzuki/mehran-efi/fuses/',
+      'Based on the Pak Suzuki SB308 Euro II owner’s manual. Check the fuse-box lid for trim differences.', 2012, 2019, 'related', 'Open fuse layout'],
+  ],
   revo: [
     ['Engine & ECU', 'Hilux 1GD-FTV / 2GD-FTV electrical wiring PDF', 'https://www.5021.tips/ujanja/DOWNS/toyo%201G%2C%202GD-FTV.pdf',
       'Early GD wiring excerpt. Match the chassis, equipment and connector layout.', 2016, 2018],
@@ -188,7 +212,7 @@ const sections = {
 };
 
 const sourceCategories = {
-  mehranEfi: 'Engine & ECU', raviF8b: 'Engine & ECU', carryF8b: 'Power, fuses & grounds',
+  raviF8b: 'Engine & ECU', carryF8b: 'Power, fuses & grounds',
   sf413: 'Body & cabin', hrvHybrid: 'Power, fuses & grounds', alsvin: 'Power, fuses & grounds',
   swiftK12m: 'Engine & ECU', ciaz: 'Body & cabin',
   swift: 'Network & connectors', jimny: 'Engine & ECU', everySignal: 'Network & connectors',
@@ -206,7 +230,10 @@ function curatedLinks(record, year) {
     title: source[1], url: source[2], note: source[3], kind: source[0],
   }];
   return curated.filter(([, , , , from, to]) => !from || !year || (+year >= from && +year <= to))
-    .map(([system, title, url, note, , , kind = source[0]]) => ({ id: url, system, title, url, note, kind }));
+    .map(([system, title, url, note, , , kind = source[0], action]) => ({
+      id: url, system, title, url, note, kind,
+      action: action ?? (url.startsWith('https://www.youtube.com/') ? 'Watch walkthrough' : undefined),
+    }));
 }
 
 function circuitSystem(title) {

@@ -24,7 +24,7 @@ const reference = {
 };
 
 const diagramSources = {
-  mehranEfi: ['diagram', 'Mehran Euro II 16-pin ECU connector walkthrough', 'https://www.youtube.com/watch?v=nKrMEbB6RtU', 'Pakistan-market F8B EFI reference in Urdu. Match the ECU and connector.'],
+  mehranEfi: ['diagram', 'Mehran Euro II engine wiring walkthrough', 'https://www.youtube.com/watch?v=9qe9PKMjx_Y', 'Pakistan-market F8B EFI walkthrough. Match the ECU and connector.'],
   sf310: ['related', 'Swift SF310 generation electrical diagrams', 'https://www.carmanualsonline.info/suzuki-swift-2000-1-g-sf310-service-workshop-manual/?srch=wiring+diagram', 'SF310 service-manual wiring index. Check engine equipment against the carburettor-era harness.'],
   sf413: ['related', 'SF413 fuse, dash and body wiring diagram', 'https://www.manualslib.com/manual/4249475/Suzuki-Sf413-1991.html?page=104', 'Swift SF413 supplement, model-platform reference for the Margalla. Match steering side, body and harness.'],
   hrvHybrid: ['related', 'HR-V e:HEV fuse layout and protected circuits', 'https://www.manuals.co.uk/honda/hr-v-ehev-2025/manual?p=652', '2025 right-hand-drive hybrid manual. Match the fuse box and ratings to the local trim.'],
@@ -33,7 +33,7 @@ const diagramSources = {
   ciaz: ['related', 'Ciaz keyless start circuit wiring', 'https://www.scribd.com/document/717704413/Ciaz-2014Keyless-Start-System-01-01-04c02f64-0791-4ecb-b16a-e99092d58d72', '2014-generation Ciaz reference for trims with keyless start. Preview access can vary.'],
   brv: ['related', 'BR-V DG1 fuse locations and protected circuits', 'https://www.honda.com.my/asset/pdf/BR-V%202020-Current.pdf#page=316', 'Honda Malaysia 2020-generation manual. Match fuse ratings and trim against the local car.'],
   raviF8b: ['diagram', 'Ravi F8B distributor wiring walkthrough', 'https://www.youtube.com/watch?v=Jip7VbErdu4', 'Pakistan workshop video for Ravi/Bolan with the matching distributor.'],
-  mehran: ['diagram', 'Mehran 800cc wiring scan', 'https://www.eserviceinfo.com/downloadsm/41234/Suzuki%20Alto_800CC.html', 'Community scan for the early Pakistan-market model. Check the harness against your car.'],
+  mehran: ['diagram', 'SB308 carburettor electrical wiring scan', 'https://www.eserviceinfo.com/downloadsm/41234/Suzuki%20Alto_800CC.html', 'Archived scan listed for Pakistan-market 800 cc carburettor models through 2009. Match the harness before using it for a later car.'],
   jimny: ['related', 'JB74 connector and ECU pinouts', 'https://teamghettoracing.com/vehicles/cars/2019-jimny-jb74w/servicing/wiring/', 'Australian K15B reference. Match connector IDs and regional equipment before use.'],
   baleno: ['related', 'Esteem / Baleno electrical schematics', 'https://suzukibaleno.narod.ru/diagrams.html', 'Includes 1999 Baleno 1.6 wagon source. Check body, engine and wiring configuration.'],
   swift: ['related', 'Swift RS engine-compartment connector layouts', 'https://www.manualslib.com/manual/1067391/Suzuki-Swift-Sport-2004.html?page=1181', 'Includes M13A and M15A harness references. Verify the connector layout on local cars.'],
